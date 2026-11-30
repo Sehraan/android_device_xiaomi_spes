@@ -37,9 +37,6 @@ TARGET_HAS_UDFPS := false
 # Whether Including Google Apps
 WITH_GAPPS := false
 
-# Dolby
-TARGET_INCLUDES_OEM_App := true
-
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # Fingerprint
