@@ -14,12 +14,6 @@
                      samplingRates="44100 48000 88200 96000"
                      channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
         </mixPort>
-        <!--DOLBY SPATIALIZER-->
-        <mixPort name="spatial output" role="source" flags="AUDIO_OUTPUT_FLAG_SPATIALIZER">
-            <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
-                  samplingRates="44100 48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
-        </mixPort>
-        <!--DOLBY SPATIALIZER-->
         <!-- Hearing AIDs Audio Ports -->
         <mixPort name="hearing aid output" role="source">
             <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
@@ -67,11 +61,11 @@
     </devicePorts>
     <routes>
         <route type="mix" sink="BT A2DP Out"
-               sources="a2dp output,spatial output"/>
+               sources="a2dp output"/>
         <route type="mix" sink="BT A2DP Headphones"
-               sources="a2dp output,spatial output"/>
+               sources="a2dp output"/>
         <route type="mix" sink="BT A2DP Speaker"
-               sources="a2dp output,spatial output"/>
+               sources="a2dp output"/>
         <route type="mix" sink="BT Hearing Aid Out"
                sources="hearing aid output"/>
     </routes>
