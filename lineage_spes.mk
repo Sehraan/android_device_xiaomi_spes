@@ -28,6 +28,30 @@ PRODUCT_BRAND := Redmi
 PRODUCT_MODEL := Redmi Note 11
 PRODUCT_MANUFACTURER := Xiaomi
 
+# Lunch banner maintainer variable
+RISING_MAINTAINER="Sehraan"
+
+# Chipset/Maintainer properties (ro.rising.chipset/ro.rising.maintainer) 
+# Set RISING_MAINTAINER for version control 
+# (Optional if builder is setting properties via init_<device>.cpp)
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    RisingChipset="Snapdragon 680" \
+    RisingMaintainer="Sehraan"
+
+RISING_MAINTAINER := Sehraan
+
+# Disable/enable blur support, false by default
+TARGET_ENABLE_BLUR := true
+
+# Whether to ship aperture camera, false by default
+PRODUCT_NO_CAMERA := true
+
+# CORE build flags
+WITH_GMS := true
+TARGET_USES_PICO_GAPPS := true
+
+RISING_BATTERY_CAPACITY := +5000
+
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # Fingerprint
