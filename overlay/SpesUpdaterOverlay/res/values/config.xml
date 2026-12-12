@@ -18,5 +18,5 @@
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="updater_server_url" translatable="false">https://raw.githubusercontent.com/Sehraan/infinity_ota/main/spes.json</string>
-    <string name="changelog_url" translatable="false">https://raw.githubusercontent.com/Sehraan/infinity_ota/main/changelog.txt</string>
+    <string name="menu_changelog_url" translatable="false">https://raw.githubusercontent.com/Sehraan/infinity_ota/main/changelog.txt</string>
 </resources>
