@@ -47,8 +47,7 @@ TARGET_ENABLE_BLUR := true
 PRODUCT_NO_CAMERA := true
 
 # CORE build flags
-WITH_GMS := true
-TARGET_USES_PICO_GAPPS := true
+WITH_GMS := false
 
 RISING_BATTERY_CAPACITY := +5000
 
