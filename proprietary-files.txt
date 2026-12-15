@@ -117,7 +117,6 @@ vendor/etc/init/init.batterysecret.rc|9d79202c40513d66dafc7c3ad1421d5e51480b57
 
 # Camera - from SPES MIUI
 system/lib/vendor.xiaomi.hardware.campostproc@1.0.so|c81d749ad623d6e7cd063ecc99a6c8daff499a5d
-system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so|203cdbc15cb05cd9b8ee05ff70a36e362b4c26ea
 vendor/bin/f2player|fd4864adc8614c34ffd9a82ff654b235665788e3
 vendor/lib64/camera/com.qti.eeprom.irs2381c_polar.so|06f5359c779df84c59f8bb8be26128aa0da0d5a3
 vendor/lib64/camera/com.qti.eeprom.truly_cmb433.so|680bbadd307df64ff0817fd7f2a33f98e249f0af
@@ -428,8 +427,6 @@ vendor/lib64/com.qti.feature2.swmf.so|dbacf6acc9d58dcb1bad7f6850f44b241a8b64df
 vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so|b250d988518158fe5a8dec1a3409519e1aa0cec0
 
 # Camera provider - from SPES MIUI
-vendor/lib/android.hardware.camera.provider@2.4-legacy.so;MODULE_SUFFIX=_spes;OVERRIDES=android.hardware.camera.provider@2.4-legacy|e685ad09d858297964447a046c37fe98f88f941d
-vendor/lib64/android.hardware.camera.provider@2.4-legacy.so;MODULE_SUFFIX=_spes;OVERRIDES=android.hardware.camera.provider@2.4-legacy|63f048778864755b329d856cf232b714a3de849a
 
 # Camera Sensor - from SPES MIUI
 vendor/lib64/libmmcamera_cac3.so|1c1c29bb35e4a109d16a07056dbd5c6ee5465d6f
