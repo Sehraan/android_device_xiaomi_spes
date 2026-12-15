@@ -46,8 +46,6 @@ blob_fixups: blob_fixups_user_type = {
         ),
     'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so': blob_fixup()
         .sig_replace('13 0A 00 94', '1F 20 03 D5'),
-    ('vendor/lib/android.hardware.camera.provider@2.4-legacy.so', 'vendor/lib64/android.hardware.camera.provider@2.4-legacy.so'): blob_fixup()
-        .add_needed('libcamera_provider_shim.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
