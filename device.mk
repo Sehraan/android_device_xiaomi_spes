@@ -155,3 +155,6 @@ $(call inherit-product, vendor/xiaomi/spes/spes-vendor.mk)
 
 # Inherit from sm6225-common
 $(call inherit-product, device/xiaomi/sm6225-common/common.mk)
+
+# Device-specific charging and WLAN daemons
+PRODUCT_PACKAGES += hvdcp_opti_spes cnss-daemon_spes

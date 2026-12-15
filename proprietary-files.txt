@@ -437,7 +437,7 @@ vendor/lib64/libmmcamera_mfnr.so|c308ae487c3b54f1874a59517c1247db6d0ca9fd
 vendor/lib64/libmmcamera_mfnr_t4.so|d8eeef7b26f37f6802e17239225a67e05c977fc4
 
 # Charging - from SPES MIUI
-vendor/bin/hvdcp_opti;MODULE_SUFFIX=_spes;OVERRIDES=hvdcp_opti|606c65c67f128aa6a91fb9567239ee32bcafe231
+vendor/bin/hvdcp_opti;EXTRACT_ONLY|606c65c67f128aa6a91fb9567239ee32bcafe231
 
 # Consumer IR - from SPES MIUI
 vendor/lib64/hw/consumerir.default.so:vendor/lib64/hw/consumerir.bengal.so;FIX_SONAME|d43ca13f5bc7dca3d6f6f0aec27822e15f9fa945
@@ -642,4 +642,4 @@ vendor/firmware/Conf_MultipleTest.ini|39e9c063d3130d085995dc874dae263e4b501188
 vendor/firmware/focaltech_ts_fw_samsung.bin|8bfa360b217508c18a054e52b5195a144b0469a9
 
 # Wi-Fi - from SPES MIUI
-vendor/bin/cnss-daemon;MODULE_SUFFIX=_spes;OVERRIDES=cnss-daemon|3e7b396e4ede1fb7aea28c4b9c6ec9f076f8bf0e
+vendor/bin/cnss-daemon;EXTRACT_ONLY|3e7b396e4ede1fb7aea28c4b9c6ec9f076f8bf0e
