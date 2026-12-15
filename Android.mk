@@ -18,6 +18,11 @@ ifeq ($(TARGET_DEVICE),spes)
 
 include $(call all-makefiles-under,$(LOCAL_PATH))
 
+# The common QTI makefile only walks one level under vendor/.
+TARGET_MEDIA_COMPONENT_VARIANT := media-legacy
+include device/qcom/common/vendor/media/legacy/Android.mk
+LOCAL_PATH := $(call my-dir)
+
 # Use Make for the two stock overrides. Soong emits duplicate symbols
 # rules for identically named executables even with package overrides.
 include $(CLEAR_VARS)
