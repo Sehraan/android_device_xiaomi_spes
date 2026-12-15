@@ -32,3 +32,5 @@ Sehraan prebuilt at 9d52dcd6724740422eda15b5f25132ffa0d17f20 contains Linux sour
 * The successful full build used SOONG_NINJA=ninja with rbe_auto after Siso stalled in output-directory preparation. This is a host executor setting. The build uses the standard development test keys and has not been boot-tested on a phone.
 
 * Published the port under Sehraan on penguin-spes-android17 branches. Port commits were reauthored as Sehraan Manzoor using the account-linked no-reply email. Original upstream authors are preserved. The successful OTA source trees are unchanged. See PUBLISHED_SOURCES.md and bringup/commit-map.json for the publication revisions.
+
+* Removed all port-specific RBE source changes at the user’s request. Reverted the build/make and build/soong wrapper commits, restored the base manifest’s build repositories by removing both local fork overrides, and deleted the untracked buildbuddyfix client directory from this checkout. The original successful build records describe the historical RBE run. The external user-provided ~/.rbe helper and its cache are unchanged. No build has been run after this removal.
