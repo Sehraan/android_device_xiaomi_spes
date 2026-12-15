@@ -18,6 +18,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'device/xiaomi/spes',
     'hardware/xiaomi',
     'vendor/xiaomi/sm6225-common',
 ]
@@ -30,6 +31,12 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    ('vendor/bin/STFlashTool', 'vendor/lib64/libstfactory-vendor.so'): blob_fixup()
+        .patchelf_version('0_18')
+        .add_needed('libbase_shim.so'),
+    'system/bin/chargeonlymode': blob_fixup()
+        .patchelf_version('0_18')
+        .add_needed('libbase_spes.so'),
     'vendor/etc/init/init.batterysecret.rc': blob_fixup()
         .regex_replace('.*seclabel u:r:batterysecret:s0\n', ''),
     'vendor/lib64/hw/fingerprint.goodix.default.so': blob_fixup()
