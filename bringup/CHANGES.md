@@ -1,0 +1,55 @@
+# PenguinOS Android 17 for Redmi Note 11
+
+Build from the workspace root using the existing local branches and the host's RBE setup.
+
+```bash
+unset ALLOW_MISSING_DEPENDENCIES
+source ~/.rbe/rbe-auto.sh && rbe_auto "$PWD" && lunch penguin_spes-cp2a-userdebug && m -j24 -k40 otapackage
+```
+
+The base manifest remains at celerity. The local manifest selects the 14 split dependencies. Upstream revisions alone omit the local port commits. Keep the local branches when syncing. The sync, standalone kernel and full build logs are spes-sync.log, spes-kernel.log and spes-build.log.
+
+## Source comparison
+
+The compressed TSVs named spes-*-diff.tsv.gz list every distinct changed relative path, modes, Git blob IDs, baseline contributors, disposition and reason. The device and vendor comparisons each combine both split roots, retaining both objects for a collision. Both built-in parts/ trees are compared together against XiaomiParts with that prefix removed. A move between paths appears as a removal and an addition. This is a conservative path and dependency review. Binary compatibility and individual kernel changes have not been tested on hardware.
+
+| Comparison | AOSPA vauxite | Sehraan | SAFE | RISKY | SKIP |
+|---|---|---|---:|---:|---:|
+| Device | 2aff7ab + 7896597 | infinity 498225f | 1 | 323 | 23 |
+| Vendor | 8ca0ad2 + 18b11ee | lineage-24.0 0c45364 | 98 | 648 | 0 |
+| Hardware | 70c74dd | lineage-24.0 b325021 | 2 | 173 | 118 |
+| Parts | both device roots | lineage-24.0 bc2a55c | 0 | 0 | 137 |
+| Kernel | 0796755b7 | prebuilt 9d52dcd67 | 12 | 8258 | 3 |
+
+* SAFE includes 98 vendor binaries and 12 kernel files with identical bytes and Git mode changes only. Retained existing permissions. Of 720 identical vendor objects, 622 also have identical modes. Imported the virtual input filter and sensors V3 changes. ClearKey APEX was ported from the mixed device configuration. The selected Bengal HAL already disables compressed capture.
+* RISKY items remain on the split implementation unless a build fix below covers them. The alternate kernel is source-only. Its config fragments, different drivers and board interface changes need joint validation. The TGKMIXM blob refresh mixes NFC SKU files, Qualcomm components, binary fixups and new face authentication dependencies. No unverified cross-SKU binary replacements were made. The Bluetooth 7.0 include and media profile from the flat tree do not match the split policy and Khaje media selection. Kept partition definitions, init, vendor properties, calibration and SKU overlays together.
+* SKIP covers Infinity product inheritance and branding, Lineage resource dependencies, duplicate Parts packages, unrelated hardware and upstream tooling. No Lineage or Infinity product is selected.
+
+## Local changes and build fixes
+
+* device/xiaomi/spes registered penguin_spes and a device-local Bash lunch entry to avoid duplicate projects from barista (4ab904c). Fixed the product and system property separator (9b097aa). Added the fingerprint and haptic virtual input exclusion file and corrected its copy continuation (e0d8d26, a7ea708).
+* The removed ST NFC product include blocked lunch. Switched to the available modules, corrected SKU ordering and aligned the FCM level (e852ba7, d4e6d2c). Common VINTF and ClearKey changes are in 91af390.
+* Removed invalid Soong namespace imports from common vendor declarations and extraction code (2b606c1, b2cd7c0). The legacy display and media providers use the global namespace.
+* The sensors multihal linked two AIDL versions. Updated hardware/xiaomi and the common matrix together (18805e5, 7edec3f). Enabled legacy ION and its supplied policy (ed064ea).
+* Kernel commit fd909d656 exposes existing module defaults for the packaging scripts. The standalone out-of-tree build produced Image.gz, khaje.dtb, spes, spesn and SM5602 overlays, lcd.ko and tcp_bic.ko. Neither module is on an early boot list. The resolved config was unchanged.
+* Fixed duplicate camera outputs and extraction records (92c60ea, db7515b). Moved the two stock daemon declarations into device Make rules and marked the blobs extraction-only (4bec4a6, 3341695). A concurrent first RBE graph generation still contained the prior declarations. Regeneration cleared both duplicate-symbol failures.
+* The host helper applied its Make and Soong wrapper configuration locally (41c559c, 7e58a85). The client recorded STATUS_REMOTE_EXECUTION and cache hits in the full OTA run. Missing dependency checks remain enabled.
+* Renamed the unifdef constant-expression flag to avoid the C23 constexpr keyword in the Android host compiler. Verified with Clang in gnu23 mode.
+* The QTI display and media builds exposed a duplicate sched_param definition against Bionic. Adapted the newer kernel header split with a kernel-only guard in a9fd060df. The host compiler fix is a3c3e2ba3.
+* The second RBE pass ended with eight failures. In fc69525 the common tree keeps both Qualcomm policy includes and replaces only the overlapping Bengal supplement. The 18 duplicate genfs labels and 17 repeated file labels are supplied by sepolicy_vndr. Six genfs and 11 block labels and three policy files remain in the supplement.
+* Both encoder architectures require fastcv.h. The Qualcomm Android.mk traversal stops at the immediate children of vendor/. Device commit 3262ef4 includes the provided legacy header module directly, preserving encoder mirroring and the stock FastCV libraries.
+* Device d93eb73 and vendor b522576 restore the old libbase functions with DT_NEEDED entries and corresponding extraction rules. Both ST binaries now match Sehraan byte for byte. The system charger needs a system library because the supplied libbase_shim is vendor-only. The charger wrappers forward to the current libbase. Kept ELF validation enabled.
+* Compared the staged cnss-daemon and hvdcp_opti with the stock Xiaomi binaries. Both SHA-256 digests match.
+* Kati rejected a second my-dir call after the legacy include. Device commit ea9259f restores the explicit path.
+* checkvintf on the staged files exposed missing QTI HIDL GNSS versions and a mismatch between the compiled kernel and its embedded config. Common commit e34f050 adds the gnss_vendor interfaces exported by the 4.3 service. Kernel commit 3ff37b9f5 removes the K7T stock_defconfig substitution. The active kernel already enables Sony force feedback, GPU memory tracing, XFRM migration and ChaCha20-Poly1305 and omits paranoid networking.
+* Android 17 rejects Binder grants involving hwservice labels. Updated Xiaomi display rules to target hal_graphics_composer_server, which registers the display config service. Removed radio's invalid MiSys service-label Binder rule, retaining its existing hal_misys_default call and service lookup permissions. Both recovery and precompiled policy checks remain enabled.
+* Full OTA generation reached check_target_files_vintf and required CONFIG_ARM64_SW_TTBR0_PAN. Enabled the existing software PAN implementation in vendor/spes-perf_defconfig. Hardware PAN remains enabled. VINTF enforcement is retained.
+* The next Siso attempt stopped before executing actions. A SIGQUIT diagnostic captured the scheduler blocked on ensureOutDirs while its worker was in filesystem stat. Retrying through SOONG_NINJA=ninja, the supported Soong executor setting, with rbe_auto and missing-dependency checks retained.
+
+## Successful full build
+
+The full OTA build exited 0 on 2026-12-15 at 13:16:53 UTC after 1 hour 17 minutes 7 seconds. It used rbe_auto, penguin_spes-cp2a-userdebug, SOONG_NINJA=ninja and m -j24 -k40 otapackage. Final RBE statistics recorded 59.39 GB downloaded, 1.88 MB uploaded, 125161 cache hits, 344 remote executions and 279 local fallbacks.
+
+The OTA is out/target/product/spes/penguin_spes-ota.zip, 1592823940 bytes. SHA-256 is a7cfd985e61de73ba8996b2a0c65f8849a92c3787c7ec353086a9a07169ab9d2. unzip -t passed. Metadata declares Android 17, SDK 37, AB OTA, spes and spesn, userdebug and development test keys. SELinux recovery and precompiled policy, APEX policy tests and OTA VINTF checks passed. Missing-dependency checks remain enabled.
+
+The packaged kernel contains the actual build configuration including software PAN. lcd.ko and tcp_bic.ko are staged under system/lib/modules. Neither device tree has an early ramdisk module list. The staged cnss-daemon and hvdcp_opti hashes match the Xiaomi originals. No physical device boot, radio, camera, NFC, charging or OTA-install test has been performed.

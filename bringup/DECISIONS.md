@@ -1,0 +1,32 @@
+# Redmi Note 11 (spes and spesn) on PenguinOS celerity
+
+## Layout decision before porting
+
+Keep the AOSPA split for device and vendor, the Xiaomi policy and hardware trees, the bundled Parts apps and the matching source kernel. The strongest evidence is PenguinOS itself. Its celerity vendor/aospa/products/spes/beans.xml selects the same vauxite split as AOSPA calcite. Sky and marble also use the aospa product family. PenguinOS provides device/qcom/common, device/qcom/sepolicy and sepolicy_vndr. The resolved base has no hardware/qcom-caf/common and no hardware/xiaomi. Bengal inherits Kona's hardware/qcom/{display,gps,media} and overrides audio. A flattened port would need to replace the CAF configuration, matrices, Lineage policy, power, lights and Parts integration together. The fewer repositories would cost several unverified HAL changes.
+
+All five Sehraan trees were searched for sm6225-common. No tracked file references it. The single device tree contains its own fstab, properties, HAL configuration, policy and partition definitions. The vendor tree has one generated makefile and 1,136 proprietary entries. Comparing against both split roots, 513 paths overlap the device vendor tree and 388 overlap the common vendor tree including generated files. 720 entries match by path and object ID in the merged comparison. Device-only and common-only paths are both represented. Keep both originals when relative names collide, including Android.bp and the extraction lists.
+
+## Product and platform
+
+Use the Android 17 base (manifest celerity, AOSP tag android-17.0.0_r1) unchanged. Add penguin_spes locally with core_64_bit, aosp_base_telephony, device.mk and vendor/aospa/target/product/aospa-target.mk, keeping the existing aospa_spes entry intact. build/make/envsetup.sh selects cp2a for two-part lunch combinations. Use the explicit three-part target and m otapackage, the unsigned path in vendor/aospa/build.sh. The latter script hardcodes aospa_ filenames. Stock lunch runs barista for the suffix spes and can generate duplicate checkouts alongside spes.xml. Use a device-local shell entry point to avoid a second manifest writer.
+
+Expand the product, bengal.xml and kona.xml into one local manifest. Keep one audio project (vauxite-bengal) and replace the actual celerity thermal project by path. The obsolete AOSPA thermal removal would not match the current base. Use existing remote definitions and depth 1.
+
+## Kernel and compatibility
+
+Sehraan prebuilt at 9d52dcd6724740422eda15b5f25132ffa0d17f20 contains Linux sources and fragmented defconfigs. No tracked Image, Image.gz, DTB, DTBO, .ko or modules.load exists. Its Infinity BoardConfig also requests a source build. Use AOSPA 4.19.325, vendor/spes-perf_defconfig, standalone clang 14, Image.gz and header v3. The DTS Makefile pairs the spes, spesn and SM5602 overlays with khaje.dtb. Neither split tree supplies a ramdisk module list. Check resolved modules and produced images separately. Keep launch API 30 and FCM 5, partition sizes, existing rollback locations, NFC SKU and camera stack unless validation demonstrates a specific problem. No boot evidence is assumed from either upstream.
+
+## Decisions after inspecting the Android 17 build
+
+* The initial FCM 5 choice above is superseded. Penguin ships no level 5 framework matrix. Its level 6 matrix covers 4.19 and level 7 starts at 5.10. Use level 6 for both device and kernel and retain launch API 30. Keep VINTF kernel enforcement and SELinux checks enabled. This still requires the generated compatibility checks to pass.
+* Use the vanilla product configuration with TARGET_DISABLES_GMS. No Google package bundle was requested. Retain the existing platform product and add the new lunch target alongside it.
+* Keep the split camera application and firmware. Use the platform legacy provider libraries to avoid two implementations at one install path. The camera project already carries the same arm64 campostproc object. The device supplies the arm32 copy.
+* Keep both SKU paths. Use ST NFC AIDL on k7tn, with NFC feature declarations under its ODM permissions directory. The base ST module supplies a vendor fragment. Physical NFC and non-NFC SKU checks remain necessary.
+* The two upstream Xiaomi sets carry identical hvdcp_opti and cnss-daemon objects. The common QTI replacements have the same DT_NEEDED sets on Bengal but different bytes. Retain the matching Xiaomi binaries, with Make executable overrides to keep Soong from generating symbol copy edges for both copies. Recheck the installed bytes after packaging.
+* Use the requested rbe_auto helper for host compilation. It patches wrapper paths in build/make and build/soong and restores a host-only binary directory in prebuilts/remoteexecution-client. Those edits cannot be made in device configuration because the wrapper is chosen during host bootstrap. Keep the host commits on penguin-spes-rbe. The helper restores its own untracked client from the user's cache. Do not commit credentials or client binaries.
+* The two Qualcomm policy sources label the same Bengal paths. Include both through the device configuration and merge only non-overlapping board entries. Keep the shared platform repositories unchanged. Use the existing legacy FastCV header module and retain the encoder implementation.
+* Adopt Sehraan’s ST NFC libbase dependency after the Android 17 ELF checks identified the exact missing symbol. Retain the offline charger from the split tree and implement its two removed system ABI functions locally.
+* Keep VINTF kernel enforcement. The K7T kernel Makefile hardcoded a different stock configuration in IKCONFIG. Restore the standard KCONFIG_CONFIG dependency so the embedded metadata describes the actual binary. Use the legacy HIDL GNSS service's declared versions alongside Penguin’s AIDL matrix.
+
+* Enable software PAN using the existing ARM64_SW_TTBR0_PAN implementation to satisfy the enforced FCM 6 requirements. Hardware PAN remains enabled. Final OTA VINTF checks passed.
+* The successful full build used SOONG_NINJA=ninja with rbe_auto after Siso stalled in output-directory preparation. This is a host executor setting. The build uses the standard development test keys and has not been boot-tested on a phone.
