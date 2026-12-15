@@ -523,12 +523,12 @@ vendor/lib/libmulawdec.so|89ebb1d9e77911f1abe37405016839d8436a9825
 vendor/lib/libsmwrapper.so|e9c02a944c438adc37ff3598ea35ceb35c95b088
 
 # NFC - from SPES MIUI
-vendor/bin/STFlashTool|b5573106b8774d2bbc03974d6262ff2f4b46aa9a
+vendor/bin/STFlashTool|b5573106b8774d2bbc03974d6262ff2f4b46aa9a|d0e5ba0eb430894ad3fbfcc2a8ccec4df8b1b09f
 vendor/etc/libnfc-nci.conf|b26b34566f89b2e5adccaac4b31b09aa0bd5f73e
 vendor/etc/st21nfc_conf.txt|b35decaeafd9f6755dc68cc3ad3628424b2dc254
 vendor/lib/libsn100u_fw.so|2bc1887b71b4557b75e26465f6917525bfd43e4a
 vendor/lib64/libst_sr_models.so|af0f24040ffb3836fff0f0c16851c993682599b3
-vendor/lib64/libstfactory-vendor.so|ebc7db21f8df5867be9c20da563eabd3c96e4fbb
+vendor/lib64/libstfactory-vendor.so|ebc7db21f8df5867be9c20da563eabd3c96e4fbb|b6ec615d6ee1b4f21f9f1f322c60147e9d2b15fb
 vendor/lib64/nfc_nci.st21nfc.st.so|f477617b327089c4b72f2ec58ee4ecc0b772a1fe
 
 # NFC Firmware - from SPES MIUI
@@ -536,7 +536,7 @@ vendor/firmware/st21nfc_fw.bin|ca308173c4272a1288a49df38d9ddee4f8f14957
 vendor/firmware/st21nfc_fw7.bin|09853bac356e0f926badddcdb6b6f0c0d6239060
 
 # Power-off charging daemon - from SPES MIUI
-system/bin/charger:system/bin/chargeonlymode;FIX_SONAME|c34aa6307c94e52202c8695c3efed1b7eabaebd6
+system/bin/charger:system/bin/chargeonlymode;FIX_SONAME|c34aa6307c94e52202c8695c3efed1b7eabaebd6|b3f9cab0407cd4c8502bedaa02c6568504189408
 
 # Sensors - from SPES MIUI
 vendor/bin/init.qcom.sensors.sh|454c6de8c65b9ad1c41f063544871a4ba0665689

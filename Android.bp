@@ -3,3 +3,12 @@ soong_namespace {
         "hardware/xiaomi",
     ],
 }
+
+// The Xiaomi offline charger runs on the system partition. The platform's
+// libbase_shim is vendor-only.
+cc_library_shared {
+    name: "libbase_spes",
+    srcs: ["libbase_spes.cpp"],
+    shared_libs: ["libbase"],
+    compile_multilib: "64",
+}
