@@ -53,3 +53,5 @@ The full OTA build exited 0 on 2026-12-15 at 13:16:53 UTC after 1 hour 17 minute
 The OTA is out/target/product/spes/penguin_spes-ota.zip, 1592823940 bytes. SHA-256 is a7cfd985e61de73ba8996b2a0c65f8849a92c3787c7ec353086a9a07169ab9d2. unzip -t passed. Metadata declares Android 17, SDK 37, AB OTA, spes and spesn, userdebug and development test keys. SELinux recovery and precompiled policy, APEX policy tests and OTA VINTF checks passed. Missing-dependency checks remain enabled.
 
 The packaged kernel contains the actual build configuration including software PAN. lcd.ko and tcp_bic.ko are staged under system/lib/modules. Neither device tree has an early ramdisk module list. The staged cnss-daemon and hvdcp_opti hashes match the Xiaomi originals. No physical device boot, radio, camera, NFC, charging or OTA-install test has been performed.
+
+* Published the port under Sehraan on penguin-spes-android17 branches. Port commits were reauthored as Sehraan Manzoor using the account-linked no-reply email. Original upstream authors are preserved. The successful OTA source trees are unchanged. See PUBLISHED_SOURCES.md and bringup/commit-map.json for the publication revisions.

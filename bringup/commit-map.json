@@ -1,0 +1,132 @@
+[
+  {
+    "path": "device/xiaomi/spes",
+    "upstream": "AOSPA/android_device_xiaomi_spes",
+    "target": "Sehraan/android_device_xiaomi_spes",
+    "base": "aospa/vauxite",
+    "branch": "penguin-spes-android17",
+    "oldhead": "46380469f6956e629f12b2a410e738020a104cd4",
+    "head": "7ccc83e98c52166eb0028601ce40c12ed486b351",
+    "commit_map": {
+      "88a186290750b7ce5b1278122ff825c16a7f8c60": "947198ae9a76e9b5cbee92734beccf56482c043f",
+      "aca8cac32a7c6ab8583af01d7140c0e8573dfc1f": "dfabf80015fca9f336cad3de639c4f6c3ca96bc1",
+      "22d018dfb06fca4023b7c89284e27a101a06f54f": "2d713503a9110b0d78b2770db021913553863817",
+      "d18414de3ee2960492d02c153a09f449f4c88eb2": "b8998eb4b35d734fd6ab0532f946e2878bda37d8",
+      "cfc61bf9b13e7d9a9b7ba89bb1bfb226421c9e89": "7e72ffa84efe34d7a3840b950fd97f0f00e7cf57",
+      "1ccc4de0c24969d2e5ee76c935a56ad7bd938421": "cc92da76fe357e7a9477e564330d7dee1d42078b",
+      "97fad4f0498bb26f4b5ae32b118119df5d1ea646": "536d13ec44cb32f9202707d420802ee766eba979",
+      "e914fcffc69bbbf681c1211218a6dc019c7e52f5": "853737d023a116d96a1848d6ea259094ae86e2c9",
+      "b26b2c1c0c74222877d1a83f8387e94226abb302": "0fbff59ce5ab411d68949ff9d69f6b125f91332f",
+      "dfc1dba2d220ed9a4d727f6b3987eb5a0893d53d": "24e9f0835f3f5f8a5d461729a7b3b80049b835c8",
+      "c7d5c1e64c8c482e4a409396f483cb1e07a86adb": "7c38b1493d2ac036b96ea0c7455457b62f1e366c",
+      "46380469f6956e629f12b2a410e738020a104cd4": "7ccc83e98c52166eb0028601ce40c12ed486b351"
+    }
+  },
+  {
+    "path": "device/xiaomi/sm6225-common",
+    "upstream": "AOSPA/android_device_xiaomi_sm6225-common",
+    "target": "Sehraan/android_device_xiaomi_sm6225-common",
+    "base": "aospa/vauxite",
+    "branch": "penguin-spes-android17",
+    "oldhead": "e34f050eaf00b6cd87bed41ede4e4d3da47fff6c",
+    "head": "e2f7383533ccce182b895119e6973c231f93d25e",
+    "commit_map": {
+      "91af390ec7ec44998db0f7150ecfcc8078dbf5a6": "9901b82bc58652759a6af11d823d223043df8baa",
+      "b2cd7c068f9a20774aa563fe2555018079707eaf": "dbad98521e1db02940d9c8aca50ed0bbbeff4185",
+      "7edec3f272b695ccb32e11e8a1453b29be77e0ca": "48e799b6368c20ccb594f0b7f2df05802d15eaa5",
+      "ed064eaf2aa839923e8a778400aa2d3304610d42": "98c23bf5cd687eb2d2644d8b142b282e0f83aabb",
+      "fc69525c956afe480321a2318a981ec7dadcb000": "a6cdd0160141fc0b0357d4e73531c378bb27deb7",
+      "e34f050eaf00b6cd87bed41ede4e4d3da47fff6c": "e2f7383533ccce182b895119e6973c231f93d25e"
+    }
+  },
+  {
+    "path": "device/xiaomi/sepolicy",
+    "upstream": "AOSPA/android_device_xiaomi_sepolicy",
+    "target": "Sehraan/android_device_xiaomi_sepolicy",
+    "base": "aospa/vauxite",
+    "branch": "penguin-spes-android17",
+    "oldhead": "44d15f6b61ad3ec3230c4cde313671a9acd84045",
+    "head": "db6b6c32e5c722899f2164215a6f424c377b1193",
+    "commit_map": {
+      "44d15f6b61ad3ec3230c4cde313671a9acd84045": "db6b6c32e5c722899f2164215a6f424c377b1193"
+    }
+  },
+  {
+    "path": "hardware/xiaomi",
+    "upstream": "AOSPA/android_hardware_xiaomi",
+    "target": "Sehraan/android_hardware_xiaomi",
+    "base": "aospa/vauxite",
+    "branch": "penguin-spes-android17",
+    "oldhead": "18805e5f12e17b0f56dec334e53ce60c8c5ea23b",
+    "head": "23239d0cfebad4d8e267d8222e7f1b869bf4f752",
+    "commit_map": {
+      "18805e5f12e17b0f56dec334e53ce60c8c5ea23b": "23239d0cfebad4d8e267d8222e7f1b869bf4f752"
+    }
+  },
+  {
+    "path": "vendor/xiaomi/spes",
+    "upstream": "ThankYouMario/proprietary_vendor_xiaomi_spes",
+    "target": "Sehraan/proprietary_vendor_xiaomi_spes",
+    "base": "blobs/vauxite",
+    "branch": "penguin-spes-android17",
+    "oldhead": "b5225763e2cd75ccbbeda08dece07d10ba456af8",
+    "head": "be0a4c698533376ff1dac67bee8f35f602ed58e2",
+    "commit_map": {
+      "92c60ea323d800263ab993b7597d271b740c750c": "4513f61e820ba668ed9bebf64b6863a693244b02",
+      "33416955f783ae7dbc9d8f6d22526e2e6c15f756": "2efc222e0dfb78df84b9b80634b372306013b3b4",
+      "b5225763e2cd75ccbbeda08dece07d10ba456af8": "be0a4c698533376ff1dac67bee8f35f602ed58e2"
+    }
+  },
+  {
+    "path": "vendor/xiaomi/sm6225-common",
+    "upstream": "ThankYouMario/proprietary_vendor_xiaomi_sm6225-common",
+    "target": "Sehraan/proprietary_vendor_xiaomi_sm6225-common",
+    "base": "blobs/vauxite",
+    "branch": "penguin-spes-android17",
+    "oldhead": "2b606c161d304c016cea0f2609bbbb5db121e04f",
+    "head": "5f63f33590a958949f88e8847dcd11d7bc83cb6f",
+    "commit_map": {
+      "2b606c161d304c016cea0f2609bbbb5db121e04f": "5f63f33590a958949f88e8847dcd11d7bc83cb6f"
+    }
+  },
+  {
+    "path": "kernel/xiaomi/sm6225",
+    "upstream": "AOSPA/android_kernel_xiaomi_sm6225",
+    "target": "Sehraan/android_kernel_xiaomi_sm6225",
+    "base": "aospa/vauxite",
+    "branch": "penguin-spes-android17",
+    "oldhead": "41b5f1d68f272efc228ab75edc7c8947e31ea698",
+    "head": "ba5c210547ab3ea5662efd17ace933723b807641",
+    "commit_map": {
+      "fd909d65655586a54a795e6ce7b2a77b4dda08e8": "12748d787a5a5315d54244de1b194c2ca599445d",
+      "a3c3e2ba34ce3d393ae0bb2549ba99b723196f85": "ec448361ac76655f444787a165c996e20edc0f09",
+      "a9fd060df56dd58f9820db4d4ce2687c0baf011a": "16784cdacf2c477961f54632e2494f16c3951667",
+      "3ff37b9f5feb0f4a687380a42cb242cd5d719f89": "ee9149e5e2a5e3e23c8071ae557ee4b3a92cd89d",
+      "41b5f1d68f272efc228ab75edc7c8947e31ea698": "ba5c210547ab3ea5662efd17ace933723b807641"
+    }
+  },
+  {
+    "path": "build/make",
+    "upstream": "Project-PenguinOS/build_make",
+    "target": "Sehraan/build_make",
+    "base": "penguin/celerity",
+    "branch": "penguin-spes-android17",
+    "oldhead": "41c559c2c2b8389e086954780a7a1a5af02fda06",
+    "head": "df5cb89944051f3cf14891d5f5aac559acd74317",
+    "commit_map": {
+      "41c559c2c2b8389e086954780a7a1a5af02fda06": "df5cb89944051f3cf14891d5f5aac559acd74317"
+    }
+  },
+  {
+    "path": "build/soong",
+    "upstream": "Project-PenguinOS/build_soong",
+    "target": "Sehraan/build_soong",
+    "base": "penguin/celerity",
+    "branch": "penguin-spes-android17",
+    "oldhead": "7e58a85545dfeae13eb98031e0cb527623feae2c",
+    "head": "b13f68821db5eff6c3dfc3bb4225e6317415fbf8",
+    "commit_map": {
+      "7e58a85545dfeae13eb98031e0cb527623feae2c": "b13f68821db5eff6c3dfc3bb4225e6317415fbf8"
+    }
+  }
+]
