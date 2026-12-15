@@ -18,6 +18,28 @@ ifeq ($(TARGET_DEVICE),spes)
 
 include $(call all-makefiles-under,$(LOCAL_PATH))
 
+# Use Make for the two stock overrides. Soong emits duplicate symbols
+# rules for identically named executables even with package overrides.
 include $(CLEAR_VARS)
+LOCAL_MODULE := hvdcp_opti_spes
+LOCAL_MODULE_STEM := hvdcp_opti
+LOCAL_OVERRIDES_MODULES := hvdcp_opti
+LOCAL_MODULE_CLASS := EXECUTABLES
+LOCAL_VENDOR_MODULE := true
+LOCAL_MULTILIB := 64
+LOCAL_PREBUILT_MODULE_FILE := vendor/xiaomi/spes/proprietary/vendor/bin/hvdcp_opti
+LOCAL_SHARED_LIBRARIES := libcutils libutils liblog libc++ libc libm libdl
+include $(BUILD_PREBUILT)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := cnss-daemon_spes
+LOCAL_MODULE_STEM := cnss-daemon
+LOCAL_OVERRIDES_MODULES := cnss-daemon
+LOCAL_MODULE_CLASS := EXECUTABLES
+LOCAL_VENDOR_MODULE := true
+LOCAL_MULTILIB := 64
+LOCAL_PREBUILT_MODULE_FILE := vendor/xiaomi/spes/proprietary/vendor/bin/cnss-daemon
+LOCAL_SHARED_LIBRARIES := libcutils liblog libqmi_cci libqmi_common_so libnl libcld80211 libperipheral_client libmdmdetect libqmiservices libc++ libc libm libdl
+include $(BUILD_PREBUILT)
 
 endif
