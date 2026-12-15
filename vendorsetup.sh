@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# PenguinOS lunch calls barista before product selection, even for local products.
+# For this explicit manifest the projects are already managed by repo sync.
+if [[ -n $BASH_VERSION && -f .repo/local_manifests/spes.xml ]] &&
+    declare -F _lunch_meat >/dev/null && declare -F lunch >/dev/null &&
+    [[ $(declare -f lunch) == *barista.py* ]]; then
+    eval "$(declare -f lunch | sed '1s/^lunch /_spes_original_lunch /')"
+    function lunch() {
+        if [[ $# == 1 && $1 == penguin_spes-cp2a-userdebug ]] ||
+           [[ $# == 3 && $1 == penguin_spes && $2 == cp2a && $3 == userdebug ]]; then
+            export AOSPA_BUILD=spes
+            _lunch_meat penguin_spes cp2a userdebug || return $?
+            _lunch_store_leftovers penguin_spes cp2a userdebug
+        else
+            _spes_original_lunch "$@"
+        fi
+    }
+fi
