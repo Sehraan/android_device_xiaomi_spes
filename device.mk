@@ -140,6 +140,8 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,false)
 
 # Camera
+$(call inherit-product-if-exists, vendor/xiaomi/camera/miuicamera.mk)
+
 PRODUCT_PACKAGES += \
     libutilscallstack.vendor \
     android.hardware.camera.provider@2.4-impl \
@@ -324,8 +326,11 @@ DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
+ifeq ($(wildcard vendor/xiaomi/camera/miuicamera.mk),)
 PRODUCT_PACKAGES += \
-    SpesApertureOverlay \
+    SpesApertureOverlay
+endif
+PRODUCT_PACKAGES += \
     SpesCarrierConfigOverlay \
     SpesDeviceAsWebcam \
     SpesDialerOverlay \
