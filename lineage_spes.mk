@@ -11,50 +11,45 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from spes/spesn device
 $(call inherit-product, device/xiaomi/spes/device.mk)
 
-# Inherit some common PixelOS stuff.
+# AxionOS Flags (define before inheriting vendor/lineage so defaults_common.mk picks them up)
+TARGET_DISABLE_EPPE := true
+TARGET_DISABLES_LIBPERF := false
+
+# Bypass Charging (input_suspend node already chown/chmod in init.target.rc)
+BYPASS_CHARGE_SUPPORTED := true
+
+# High Brightness Mode (HBM) (node already chown/chmod in init.qcom.rc)
+HBM_SUPPORTED := true
+HBM_NODE := /sys/devices/platform/soc/soc:qcom,dsi-display-primary/hbm
+
+# Doze
+TARGET_NEEDS_DOZE_FIX := false
+TARGET_DOZE_TAP_PULSE_SUPPORTED := true
+TARGET_DOZE_DOUBLE_TAP_PULSE_SUPPORTED := true
+TARGET_DOZE_PICKUP_PULSE_SUPPORTED := true
+TARGET_DOZE_SIDE_FPS_PULSE_SUPPORTED := true
+
+# AxionOS Debug (disabled by default; uncomment only for bootloop/SELinux debugging)
+# PRODUCT_PRODUCT_PROPERTIES += \
+#     persist.sys.ax_debug_enabled=1
+
+# AxionOS Device Info (underscores become spaces in UI)
+AXION_CAMERA_REAR_INFO := 50,8,2,2
+AXION_CAMERA_FRONT_INFO := 13
+AXION_MAINTAINER := Sehraan
+AXION_PROCESSOR := Snapdragon_680
+
+# Inherit common LineageOS/AxionOS stuff
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 TARGET_SCREEN_HEIGHT := 2400
 TARGET_SCREEN_WIDTH := 1080
 
-PRODUCT_SOONG_NAMESPACES += \
-    vendor/pixelos/pixel-clocks/common
-
-
-# Pixel Lockscreen Clocks
-$(call inherit-product, vendor/pixelos/pixel-clocks/products/clocks.mk)
-
 # Product Specifics
-PRODUCT_NAME := Lineage_spes
+PRODUCT_NAME := lineage_spes
 PRODUCT_DEVICE := spes
 PRODUCT_BRAND := Redmi
 PRODUCT_MODEL := Redmi Note 11
 PRODUCT_MANUFACTURER := Xiaomi
-
-# Lunaris
-
-# Fingerprint (spes has a side sensor)
-TARGET_CUSTOM_UDFPS := false
-
-# Google apps
-WITH_GMS := true
-WITH_GMS_COMMS_SUITE := true
-WITH_PIXEL_LAUNCHER := true
-TARGET_USE_MAPS := false
-TARGET_USE_FILES := true
-TARGET_USE_GPHOTOS := true
-
-# Wallpapers
-TARGET_USE_WALLPAPERS := true
-
-# X Reality engine (off for the first build)
-USE_REALITY_ENGINE := true
-
-TARGET_OPTIMIZED_DEXOPT := true
-
-# Display
-SURFACE_FLINGER_BOOST := true
-$(call soong_config_set,surfaceflinger,frame_rate_category_high,90)
-$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
